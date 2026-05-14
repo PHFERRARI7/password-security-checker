@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(mkdir -p \"d:/password-security-checker/.claude/commands\")",
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173)",
+      "Bash(node -e \"const p = JSON.parse\\(require\\('fs'\\).readFileSync\\('package.json','utf8'\\)\\); console.log\\('react:', p.dependencies.react\\); console.log\\('react-dom:', p.dependencies['react-dom']\\); console.log\\('zxcvbn:', p.dependencies.zxcvbn\\)\")",
+      "Bash(node -e \"const p=JSON.parse\\(require\\('fs'\\).readFileSync\\('package.json','utf8'\\)\\);console.log\\('react:',p.dependencies.react,'| react-dom:',p.dependencies['react-dom'],'| zxcvbn:',p.dependencies.zxcvbn\\)\")",
+      "Bash(npx vite *)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ],
+    "additionalDirectories": [
+      "d:\\password-security-checker\\.claude"
+    ]
+  }
+}
