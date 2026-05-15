@@ -9,6 +9,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+<<<<<<< HEAD
+=======
+    "framer-motion": "^12.38.0",
+>>>>>>> master
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "zxcvbn": "^4.4.2"

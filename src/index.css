@@ -10,7 +10,11 @@
   --border:         #e5e2db;
   --border-focus:   #a8a29e;
   --text-primary:   #1c1917;
+<<<<<<< HEAD
   --text-secondary: #78716c;
+=======
+  --text-secondary: #726b66;
+>>>>>>> master
   --text-muted:     #b8b0a8;
 
   --color-weak:   #e53e3e;
@@ -29,7 +33,11 @@
 
 body {
   font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+<<<<<<< HEAD
   background: var(--bg);
+=======
+  background: #030d1a;
+>>>>>>> master
   color: var(--text-primary);
   min-height: 100vh;
   line-height: 1.6;
