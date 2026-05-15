@@ -1,0 +1,403 @@
+/* ── Layout ────────────────────────────────────────── */
+.app {
+  max-width: 540px;
+  margin: 2.5rem auto;
+  padding: 3.5rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background: rgba(245, 244, 241, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 20px;
+  border: 1px solid rgba(229, 226, 219, 0.55);
+  box-shadow: 0 8px 48px rgba(0, 10, 30, 0.55);
+}
+
+/* ── Header ────────────────────────────────────────── */
+.app-header {
+  margin-bottom: 0.25rem;
+}
+
+.app-header h1 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.app-header .subtitle {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* ── Password input ────────────────────────────────── */
+.password-input-wrapper {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.password-input-wrapper:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+}
+
+.password-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 11px 14px;
+  font-size: 0.9375rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: transparent;
+  min-width: 0;
+}
+
+.password-input::placeholder {
+  color: var(--text-muted);
+}
+
+.clear-btn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  border-left: 1px solid var(--border);
+  padding: 0 10px;
+  height: 44px;
+  color: var(--text-muted);
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition);
+}
+
+.clear-btn:hover {
+  color: var(--text-primary);
+}
+
+.clear-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
+}
+
+.password-toggle {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  border-left: 1px solid var(--border);
+  padding: 0 14px;
+  height: 44px;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: color var(--transition), background var(--transition);
+}
+
+.password-toggle:hover {
+  color: var(--text-primary);
+  background: var(--bg);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
+}
+
+/* ── Privacy badge ─────────────────────────────────── */
+.privacy-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: #718096;
+  line-height: 1.4;
+}
+
+/* ── Strength label ────────────────────────────────── */
+.strength-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  letter-spacing: 0.01em;
+  transition: color var(--transition);
+}
+
+.strength-label::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.strength-label[data-strength="Fraca"]  { color: var(--color-weak); }
+.strength-label[data-strength="Média"]  { color: var(--color-medium); }
+.strength-label[data-strength="Forte"]  { color: var(--color-strong); }
+
+/* ── Strength bar ──────────────────────────────────── */
+.strength-bar-track {
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.strength-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* ── Card base — reutilizado por US-04 a US-10 ─────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.375rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 0.875rem;
+}
+
+/* ── Diagnostic card ───────────────────────────────── */
+.diagnostic-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.diagnostic-list li {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  padding-left: 1rem;
+  position: relative;
+}
+
+.diagnostic-list li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+/* ── Attacks card ──────────────────────────────────── */
+.attacks-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.attacks-list li strong {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.attacks-list li p {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ── Suggestions card ──────────────────────────────── */
+.suggestions-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.suggestions-list li {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  padding-left: 1.125rem;
+  position: relative;
+}
+
+.suggestions-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--color-strong);
+  font-size: 0.75rem;
+  line-height: 1.65;
+}
+
+.suggestions-success {
+  font-size: 0.9rem;
+  color: var(--color-strong);
+  font-weight: 500;
+}
+
+/* ── Entropy display (US-15) ───────────────────────── */
+.entropy-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.entropy-bits {
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+}
+
+.entropy-class {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  letter-spacing: 0.02em;
+}
+
+.entropy-class--insuficiente { color: var(--color-weak); }
+.entropy-class--aceitavel    { color: var(--color-medium); }
+.entropy-class--boa          { color: #3182ce; }
+.entropy-class--excelente    { color: var(--color-strong); }
+
+.nist-badge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-strong);
+  border: 1px solid var(--color-strong);
+  border-radius: 999px;
+  padding: 2px 8px;
+  letter-spacing: 0.02em;
+}
+
+/* ── Pwned check (US-14) ───────────────────────────── */
+.pwned-status {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.pwned-status--checking { color: var(--text-secondary); font-weight: 400; }
+.pwned-status--found    { color: var(--color-weak); }
+.pwned-status--safe     { color: var(--color-strong); }
+.pwned-status--error    { color: var(--text-muted); font-weight: 400; }
+
+/* ── Password generator (US-13) ───────────────────── */
+.generator-row {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.generator-btn {
+  flex: 1;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px 16px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.generator-btn:hover {
+  border-color: var(--border-focus);
+  color: var(--text-primary);
+}
+
+.generator-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.copy-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px 14px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--transition), background var(--transition);
+}
+
+.copy-btn:hover {
+  background: var(--bg);
+}
+
+.copy-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* ── Criteria checklist (US-12) ────────────────────── */
+.criteria-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.criteria-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.criteria-item--ok {
+  color: var(--color-strong);
+}
+
+.criteria-icon {
+  width: 14px;
+  font-size: 0.75rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* ── Responsivo ────────────────────────────────────── */
+@media (max-width: 480px) {
+  .app {
+    margin: 0;
+    padding: 2rem 1rem 3rem;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    min-height: 100vh;
+  }
+
+  /* 16px mínimo para evitar auto-zoom no iOS Safari */
+  .password-input {
+    font-size: 1rem;
+  }
+}
